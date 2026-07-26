@@ -1,0 +1,34 @@
+{
+  "name": "meetingmind-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enterprise AI Meeting Assistant — MeetingMind AI",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "clean": "turbo clean",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "desktop:dev": "cd apps/desktop && npm run dev",
+    "desktop:build": "cd apps/desktop && npm run build",
+    "backend:dev": "cd backend && uvicorn app.main:app --reload --port 8000",
+    "backend:start": "cd backend && uvicorn app.main:app --port 8000",
+    "db:migrate": "cd backend && alembic upgrade head",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "setup": "npm install && cd backend && pip install -r requirements.txt && cd ../apps/web && npm install",
+    "postinstall": "echo 'Project ready. Run: cd apps/web && npm install'"
+  },
+
+  "devDependencies": {
+    "prettier": "^3.2.0",
+    "turbo": "^1.13.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "npm@12.0.1"
+}

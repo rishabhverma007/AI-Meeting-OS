@@ -1,0 +1,27 @@
+[project]
+name = "meetingmind-backend"
+version = "0.1.0"
+description = "MeetingMind AI Backend - Enterprise AI Meeting Assistant"
+authors = [{ name = "MeetingMind AI" }]
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["*/tests/*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
